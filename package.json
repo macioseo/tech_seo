@@ -1,0 +1,22 @@
+{
+  "name": "tech-seo-platform",
+  "version": "1.0.0",
+  "description": "Website de Ferramentas de SEO Técnico — Recurso: Auditoria de Core Web Vitals (Hostinger Node.js + Supabase).",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "node --watch src/server.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

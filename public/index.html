@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech SEO — Auditoria de Core Web Vitals</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Tech SEO <small>Core Web Vitals</small></span>
+      </div>
+      <nav aria-label="Navegação principal">
+        <a href="#auditoria">Auditoria Instantânea</a>
+        <a href="#fila-forense">Fila Forense (10 URLs)</a>
+        <a href="#historico">Histórico Salvo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="auditoria" class="card hero-card">
+      <h1>Auditoria de Core Web Vitals</h1>
+      <p class="lead">Diagnóstico instantâneo de campo (CrUX 40 semanas), referência PageSpeed Insights e detecção de stack — conectado ao Supabase.</p>
+
+      <form id="instant-form" novalidate aria-labelledby="auditoria">
+        <div class="form-grid">
+          <div class="field">
+            <label for="client-name">Cliente / Projeto</label>
+            <input type="text" id="client-name" name="clientName" placeholder="Ex.: Datamar" autocomplete="organization">
+          </div>
+          <div class="field field-grow">
+            <label for="target-url">URL para Auditar <span aria-hidden="true">*</span></label>
+            <input
+              type="url"
+              id="target-url"
+              name="url"
+              required
+              placeholder="https://www.exemplo.com.br/"
+              autocomplete="url"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="go"
+              aria-describedby="url-help url-error"
+            >
+            <span id="url-help" class="hint">Informe a URL completa com https://</span>
+            <span id="url-error" class="error-msg" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="field field-btn">
+            <button type="submit" id="btn-audit" class="btn-primary">Auditar URL</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="status-live" class="status-live" aria-live="polite"></div>
+    </section>
+
+    <section id="resultado" hidden aria-label="Resultado da auditoria">
+      <div id="stack-bar" class="card stack-bar"></div>
+      <div id="cards-grid" class="cards-stack"></div>
+      <div id="history-charts" class="cards-stack"></div>
+    </section>
+
+    <section id="fila-forense" class="card">
+      <h2>Auditoria Forense Completa (Cliques INP + Moto G + DOCX/Slides)</h2>
+      <p class="lead">Enfileire até 10 URLs no Supabase para o worker forense executar os cenários de clique, scroll 4G lento e gerar o pacote completo.</p>
+      <form id="queue-form" novalidate>
+        <div class="field">
+          <label for="queue-urls">Lista de URLs (uma por linha, até 10) <span aria-hidden="true">*</span></label>
+          <textarea id="queue-urls" name="urls" rows="4" required placeholder="https://www.exemplo.com.br/&#10;https://www.exemplo.com.br/pricing"></textarea>
+        </div>
+        <button type="submit" id="btn-queue" class="btn-secondary">Enfileirar Auditoria Forense</button>
+        <span id="queue-status" class="hint" aria-live="polite"></span>
+      </form>
+    </section>
+
+    <section id="historico" class="card">
+      <h2 id="history-caption">Histórico de Auditorias (Supabase)</h2>
+      <div tabindex="0" role="region" aria-labelledby="history-caption" class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Cliente</th>
+              <th>URL</th>
+              <th>Modo</th>
+              <th>Status</th>
+              <th>CrUX Mobile (LCP · INP · CLS)</th>
+              <th>Stack</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="7">Carregando histórico...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
