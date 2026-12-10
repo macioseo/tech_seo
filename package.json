@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsc",
@@ -13,9 +13,7 @@
     "dev": "node --watch src/server.ts"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.1"
-  },
-  "devDependencies": {
+    "@supabase/supabase-js": "^2.49.1",
     "@types/node": "^22.10.0",
     "typescript": "^5.7.2"
   }
